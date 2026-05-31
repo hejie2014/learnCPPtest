@@ -1,0 +1,26 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cppbuild",
+			"label": "C/C++: g++.exe build active file",
+			"command": "E:/Msys2/ucrt64/bin/g++.exe",
+			"args": [
+				"-fdiagnostics-color=always",
+			 //	"-Wno-error",  //禁用“将警告视为错误”
+				"-g",
+				"${file}",
+				"-o",
+				"${fileDirname}\\${fileBasenameNoExtension}.exe"
+			],
+			"options": {
+				"cwd": "E:/Msys2/ucrt64/bin"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build",
+			"detail": "compiler: E:/Msys2/ucrt64/bin/g++.exe"
+		}
+	]
+}

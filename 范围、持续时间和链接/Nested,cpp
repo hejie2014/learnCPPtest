@@ -1,0 +1,57 @@
+#include <iostream>
+
+namespace Foo
+{
+    namespace Goo // Goo is a namespace inside the Foo namespace
+    {
+        int add(int x, int y)
+        {
+            return x + y;
+        }
+    }
+}
+
+int main()
+{
+    std::cout << Foo::Goo::add(1, 2) << '\n';
+    return 0;
+}
+// 注意，因为命名空间 Goo 在命名空间 Foo 内部，所以我们访问 add 为 Foo::Goo::add 。
+
+#include <iostream>
+
+namespace Foo::Goo // Goo is a namespace inside the Foo namespace (C++17 style)
+{
+    int add(int x, int y)
+    {
+        return x + y;
+    }
+}
+
+int main()
+{
+    std::cout << Foo::Goo::add(1, 2) << '\n';
+    return 0;
+}
+
+// 如果您以后需要向该命名空间（仅此）添加声明，您可以定义一个单独的命名空间来执行此操作：
+#include <iostream>
+
+namespace Foo::Goo // Goo is a namespace inside the Foo namespace (C++17 style)
+{
+    int add(int x, int y)
+    {
+        return x + y;
+    }
+}
+
+namespace Foo
+{
+    void someFcn() {} // This function is in Foo only
+}
+
+int main()
+{
+    std::cout << Foo::Goo::add(1, 2) << '\n';
+    return 0;
+}
